@@ -3,234 +3,171 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>PGFINDER</title>
+    <title>ComfortINN | Find Your PG</title>
     <link rel="stylesheet" href="style.css" />
     <style>
-      .design {
-        position: relative;
-        overflow: hidden; /* Ensure the shapes don't overflow */
-      }
+      * { box-sizing: border-box; }
+      body { font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif; margin: 0; background: #f7f6fb; }
 
-      .design:before {
-        content: "";
-        position: absolute;
-        top: 0;
-        left: 0;
-        width: 100%;
-        height: 100%;
-        z-index: -1; /* Ensure the shapes are behind the content */
-        background: linear-gradient(270deg, #5d54a4, #6a679e);
-        clip-path: polygon(0% 0%, 100% 0%, 100% 90%, 0% 100%);
-      }
-
-      .design:after {
-        content: "";
-        position: absolute;
-        top: 50%;
-        right: 0;
-        width: 220px;
-        height: 220px;
-        z-index: -1; /* Ensure the shapes are behind the content */
-        background: #6c63ac;
-        border-radius: 32px;
-        transform: translate(50%, -50%) rotate(45deg);
-      }
-
-      .design .container {
-        position: relative;
-        z-index: 1; /* Ensure content stays above the background shapes */
-      }
-
-      /* Navbar styles */
-      .screen__background {
-        position: absolute;
-        top: 0;
-        left: 0;
-        right: 0;
-        bottom: 0;
-        z-index: 0;
-        -webkit-clip-path: inset(0 0 0 0);
-        clip-path: inset(0 0 0 0);
-      }
-
-      .screen__background__shape {
-        transform: rotate(45deg);
-        position: absolute;
-      }
-
-      .screen__background__shape2 {
-        height: 220px;
-        width: 220px;
-        background: #6c63ac;
-        top: 500px;
-        right: 0;
-        border-radius: 32px;
-      }
-
-      .screen__background__shape3 {
-        height: 540px;
-        width: 190px;
-        background: linear-gradient(270deg, #5d54a4, #6a679e);
-        top: 550px;
-        right: 0;
-        border-radius: 32px;
-      }
-
-      .screen__background__shape4 {
-        height: 400px;
-        width: 200px;
-        background: #7e7bb9;
-        top: 600px;
-        right: 50px;
-        border-radius: 60px;
-      }
       .navbar {
-        background-color: #776bcc;
+        background-color: #4b0082;
         display: flex;
         justify-content: space-between;
         align-items: center;
-        padding: 20px 10px; /* Adjust vertical and horizontal padding */
-        height: 80px; /* Adjust the height as needed */
+        padding: 18px 40px;
       }
-
       .navbar-left {
-        /* Styles for left side of the navbar */
-        font-size: 20px; /* Adjust the font size as needed */
-        font-weight: bold; /* Optionally, make the text bold */
-        color: white; /* Set the color of the text */
-        margin-right: auto; /* Pushes the text to the left */
+        font-size: 26px;
+        font-weight: bold;
+        color: white;
+        letter-spacing: 1px;
       }
-      .pg-finder {
-        font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif; /* Your sexy font */
-        font-size: 70px; /* Adjust the font size as needed */
-        color: white; /* Set the color of the text */
-        margin-left: 120px; /* Move a little bit towards right */
-      }
-
       .navbar-right button {
+        background: transparent;
+        border: 1.5px solid rgba(255,255,255,0.6);
         color: white;
-        background-color: transparent;
-        border: none;
+        padding: 8px 18px;
+        margin-left: 10px;
+        border-radius: 20px;
         cursor: pointer;
-        margin-left: 10px; /* Adjust as needed */
+        font-size: 14px;
+        transition: all 0.25s ease;
       }
+      .navbar-right button:hover { background: white; color: #4b0082; }
+      .navbar-right button.filled { background: #a970ff; border-color: #a970ff; }
+      .navbar-right button.filled:hover { background: white; color: #4b0082; }
 
-      /* Search section styles */
-      #search {
-        background-color: #776bcc;
+      .hero {
+        background: linear-gradient(135deg, #6a5acd, #4b0082);
         color: white;
-        padding: 60px 0;
+        padding: 70px 20px 90px;
         text-align: center;
-        margin-top: 40px;
+      }
+      .hero h1 {
+        font-size: 44px;
+        margin: 0 0 16px;
+      }
+      .hero p {
+        max-width: 640px;
+        margin: 0 auto 30px;
+        font-size: 17px;
+        opacity: 0.9;
+        line-height: 1.6;
       }
 
-      #search h2 {
-        font-size: 36px;
-        margin-bottom: 20px;
-      }
-
-      #search p {
-        font-size: 18px;
-        margin-bottom: 30px;
-      }
-
-      #searchForm {
+      .search-box {
+        max-width: 720px;
+        margin: 0 auto;
         display: flex;
-        justify-content: center;
-        margin-bottom: 40px;
+        background: white;
+        border-radius: 40px;
+        overflow: hidden;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.2);
       }
-
-      #searchForm input[type="text"] {
-        padding: 15px;
+      .search-box select, .search-box input[type="text"] {
         border: none;
-        border-radius: 25px 0 0 25px;
-        width: 300px;
-        font-size: 16px;
+        padding: 16px 18px;
+        font-size: 15px;
+        outline: none;
       }
-
-      #searchForm input[type="submit"] {
-        background-color: #4b0082;
+      .search-box select { border-right: 1px solid #eee; background: white; color: #333; }
+      .search-box input[type="text"] { flex: 1; }
+      .search-box button {
+        background: #4b0082;
         color: white;
         border: none;
-        padding: 15px 25px;
-        border-radius: 0 25px 25px 0;
+        padding: 0 30px;
         cursor: pointer;
-        font-size: 16px;
-        transition: background-color 0.3s;
+        font-size: 15px;
+        font-weight: 600;
+      }
+      .search-box button:hover { background: #6a5acd; }
+
+      .results-section {
+        max-width: 1100px;
+        margin: -40px auto 0;
+        padding: 0 20px 40px;
+      }
+      .results-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+        gap: 20px;
+      }
+      .pg-card {
+        background: white;
+        border-radius: 14px;
+        overflow: hidden;
+        box-shadow: 0 6px 18px rgba(0,0,0,0.08);
+        transition: transform 0.2s ease;
+      }
+      .pg-card:hover { transform: translateY(-4px); }
+      .pg-card img { width: 100%; height: 150px; object-fit: cover; }
+      .pg-card .info { padding: 14px 16px; }
+      .pg-card .info h3 { margin: 0 0 6px; font-size: 17px; color: #4b0082; }
+      .pg-card .info p { margin: 0; color: #555; font-size: 14px; }
+      .no-results {
+        text-align: center;
+        color: #777;
+        padding: 30px;
+        font-size: 15px;
       }
 
-      #searchForm input[type="submit"]:hover {
-        background-color: #a66fd6;
-      }
-
-      /* About, Extra Content, Contact Us section styles */
-      .container {
-        max-width: 1200px;
-        margin: 0 auto;
+      .about-section, .contact-section {
+        max-width: 1100px;
+        margin: 60px auto;
         padding: 0 20px;
       }
-
-      h2 {
-        font-size: 36px;
-        margin-bottom: 20px;
+      .about-section h2, .contact-section h2 {
+        text-align: center;
+        font-size: 32px;
+        color: #4b0082;
+        margin-bottom: 8px;
       }
-
-      p {
-        font-size: 18px;
-        line-height: 1.6;
-        margin-bottom: 20px;
+      .underline {
+        width: 60px;
+        height: 4px;
+        background: #a970ff;
+        margin: 0 auto 40px;
+        border-radius: 2px;
       }
+      .feature-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+        gap: 24px;
+      }
+      .feature-card {
+        background: white;
+        border-radius: 12px;
+        padding: 24px;
+        box-shadow: 0 4px 14px rgba(0,0,0,0.06);
+      }
+      .feature-card .icon {
+        width: 48px; height: 48px;
+        background: #4b0082;
+        border-radius: 10px;
+        display: flex; align-items: center; justify-content: center;
+        color: white; font-size: 20px;
+        margin-bottom: 14px;
+      }
+      .feature-card h3 { margin: 0 0 8px; color: #333; font-size: 17px; }
+      .feature-card p { margin: 0; color: #666; font-size: 14px; line-height: 1.5; }
 
-      /* Footer styles */
+      .contact-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+        gap: 20px;
+        text-align: center;
+      }
+      .contact-card { background: #2b2140; color: white; border-radius: 12px; padding: 26px; }
+      .contact-card h4 { margin: 0 0 6px; }
+      .contact-card p { margin: 0; opacity: 0.85; font-size: 14px; }
+
       footer {
-        background-color: #4b0082;
+        background: #2b2140;
         color: white;
         text-align: center;
-        padding: 20px 0;
-        margin-top: 50px;
-      }
-
-      footer p {
-        font-size: 16px;
-      }
-      .navbar button {
-        background-color: #4b0082;
-        color: white;
-        border: none;
-        padding: 10px 20px;
-        cursor: pointer;
-        border-radius: 25px;
-        margin-right: 10px;
-        box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.1);
-        transition: all 0.3s ease;
-      }
-      .signup-btn,
-      .login-btn,
-      .about-btn,
-      .contact-btn {
-        color: white;
-        font-size: 30px;
-        background: #4b0082;
-        background-color: #4b0082;
-        border: none;
-        cursor: pointer;
-        margin-right: 50px; /* Adjust as needed */
-        /* Adding protruded effect */
-        padding: 15px 25px;
-        border-radius: 25px;
-        box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.1);
-        transition: all 0.3s ease;
-      }
-      /* On hover effect */
-      .signup-btn:hover,
-      .login-btn:hover,
-      .about-btn:hover,
-      .contact-btn:hover {
-        background-color: #deb1fe;
-        transform: translateY(-2px);
-        box-shadow: 0px 6px 15px rgba(0, 0, 0, 0.2);
-      }
-      #about {
+        padding: 18px;
+        font-size: 14px;
         margin-top: 40px;
       }
     </style>
@@ -238,166 +175,144 @@
   <body>
     <header>
       <nav class="navbar">
-        <div class="navbar-left">
-          <span class="pg-finder">ComfortINN</span>
-          <!-- Add your icon here -->
-          <!-- <img src="icon.png" alt="Icon"> -->
-        </div>
+        <div class="navbar-left">ComfortINN</div>
         <div class="navbar-right">
-          <button class="about-btn" onclick="scrollToSection('about')">
-            About
-          </button>
-          <button class="contact-btn" onclick="scrollToSection('contact')">
-            Contact Us
-          </button>
-          <button
-            class="signup-btn"
-            onclick="window.location.href='signup.html'"
-          >
-            Signup
-          </button>
-          <button class="login-btn" onclick="window.location.href='login.html'">
-            Login
-          </button>
+          <button onclick="scrollToSection('about')">About</button>
+          <button onclick="scrollToSection('contact')">Contact Us</button>
+          <button class="filled" onclick="window.location.href='signup.html'">Signup</button>
+          <button class="filled" onclick="window.location.href='login.html'">Login</button>
         </div>
       </nav>
     </header>
-    <main >
-      <section id="search">
-        <div class="container">
-          <h2>Search for PGs</h2>
-          <p>
-            Use our powerful search tool to find PG accommodations tailored to
-            your preferences. Simply enter your desired location and let PG
-            Finder do the rest!
-          </p>
-          <p>
-            We provide detailed information about each PG, including amenities,
-            pricing, and availability. With PG Finder, you can easily compare
-            different options and make an informed decision.
-          </p>
-          <p>
-            Our platform also allows you to read reviews from other users,
-            helping you choose the best PG for your needs.
-          </p>
-          <form id="searchForm" onsubmit="handleSearch(event)">
-            <input
-              type="text"
-              id="locationInput"
-              placeholder="Enter Location"
-            />
-            <input type="submit" value="Search" />
-          </form>
-          <div id="searchResultsWithImages"></div>
+
+    <section class="hero">
+      <h1>Find Your Next PG, Stress-Free</h1>
+      <p>
+        Search verified paying-guest accommodations near your college or
+        workplace. Filter by locality, check rent at a glance, and shortlist
+        the ones that fit your budget.
+      </p>
+      <div class="search-box">
+        <select id="locationSelect" onchange="document.getElementById('locationInput').value = this.value">
+          <option value="">Select Locality</option>
+          <option value="Basavangudi">Basavangudi</option>
+          <option value="Jayanagar">Jayanagar</option>
+          <option value="Banashankari">Banashankari</option>
+          <option value="JP Nagar">JP Nagar</option>
+          <option value="Koramangala">Koramangala</option>
+        </select>
+        <input type="text" id="locationInput" placeholder="Or type a locality" />
+        <button onclick="handleSearch()">Search</button>
+      </div>
+    </section>
+
+    <section class="results-section">
+      <div id="results" class="results-grid"></div>
+    </section>
+
+    <section class="about-section" id="about">
+      <h2>Why ComfortINN</h2>
+      <div class="underline"></div>
+      <div class="feature-grid">
+        <div class="feature-card">
+          <div class="icon">🔍</div>
+          <h3>Locality-based Search</h3>
+          <p>Type or pick a locality and instantly see PGs available there, with rent and photos.</p>
         </div>
-      </section>
-      <div class="design">
-        <section id="about">
-          <div class="container">
-            
-            <h2>About Us</h2>
-            <p>
-              <div class="screen__background">
-                <div
-                  class="screen__background__shape screen__background__shape1"
-                ></div>
-                <div
-                  class="screen__background__shape screen__background__shape2"
-                ></div>
-                <div
-                  class="screen__background__shape screen__background__shape3"
-                ></div>
-                <div
-                  class="screen__background__shape screen__background__shape4"
-                ></div>
-              </div>
-              Welcome to PG Finder, your ultimate destination for finding paying
-              guest accommodations. We strive to provide you with the best PG
-              options suited to your needs and preferences.
-            </p>
-            <p>
-              We have a team of dedicated professionals constantly working to
-              ensure that your experience with PG Finder is seamless and
-              enjoyable.
-            </p>
-            <p>
-              Our platform offers a wide range of features, including advanced
-              search filters, user reviews, and real-time availability updates.
-            </p>
-            <p>
-              Whether you're a student, a working professional, or someone in
-              between, PG Finder is here to help you find the perfect PG
-              accommodation.
-            </p>
-          </div>
-        </section>
-        <!-- Add more content here to enable scrolling -->
-        <section id="extra-content">
-          <div class="container">
-            <h2>Extra Content</h2>
-            <p>
-              This is additional content to demonstrate scrolling functionality.
-              You can add more content here as needed.
-            </p>
-            <p>
-              Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed
-              ullamcorper condimentum tortor, vel dictum ante posuere ac.
-              Vivamus convallis quam sit amet risus gravida, et lobortis lorem
-              efficitur. Nam interdum odio at sapien bibendum, ac rhoncus dolor
-              condimentum.
-            </p>
-            <!-- Add more paragraphs or elements here -->
-          </div>
-        </section>
-        <section id="contact">
-          <div class="container">
-            <h2>Contact Us</h2>
-            <p>Have any questions or feedback? Feel free to reach out to us.</p>
-            <ul>
-              <li>Email: info@pgfinder.com</li>
-              <li>Phone: 99887766550</li>
-              <li>Address: B.M.S. College of Engineering, Bengaluru, India</li>
-            </ul>
-            <p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
-
-              
-              <div class="screen__background">
-                <div
-                  class="screen__background__shape screen__background__shape1"
-                ></div>
-                <div
-                  class="screen__background__shape screen__background__shape2"
-                ></div>
-                <div
-                  class="screen__background__shape screen__background__shape3"
-                ></div>
-                <div
-                  class="screen__background__shape screen__background__shape4"
-                ></div>
-              </div>
-               </p>
-          </div>
-        </section>
+        <div class="feature-card">
+          <div class="icon">💰</div>
+          <h3>Transparent Pricing</h3>
+          <p>Rent is shown upfront on every listing — no surprise charges when you visit.</p>
+        </div>
+        <div class="feature-card">
+          <div class="icon">📍</div>
+          <h3>Verified Listings</h3>
+          <p>Every PG on this platform is checked before it's added, so you know it's real.</p>
+        </div>
+        <div class="feature-card">
+          <div class="icon">⭐</div>
+          <h3>Real Resident Reviews</h3>
+          <p>See ratings and comments from people who actually stayed there before you book a visit.</p>
+        </div>
+        <div class="feature-card">
+          <div class="icon">🛌</div>
+          <h3>Amenities at a Glance</h3>
+          <p>Wifi, food, laundry, AC — every listing shows exactly what's included, no guesswork.</p>
+        </div>
+        <div class="feature-card">
+          <div class="icon">📅</div>
+          <h3>Easy Booking Requests</h3>
+          <p>Fill a quick form with your move-in date and the PG owner gets notified directly.</p>
+        </div>
       </div>
-    </main>
+    </section>
+
+    <section class="contact-section" id="contact">
+      <h2>Get in Touch</h2>
+      <div class="underline"></div>
+      <div class="contact-grid">
+        <div class="contact-card">
+          <h4>Email</h4>
+          <p>info@comfortinn.app</p>
+        </div>
+        <div class="contact-card">
+          <h4>Call</h4>
+          <p>+91 90000 00000</p>
+        </div>
+        <div class="contact-card">
+          <h4>Location</h4>
+          <p>Bengaluru, India</p>
+        </div>
+      </div>
+    </section>
+
     <footer>
-      <div class="container">
-        <p>&copy; 2024 PG Finder. All rights reserved.</p>
-      </div>
+      <p>&copy; 2026 ComfortINN. Built for finding better PG stays.</p>
     </footer>
-    <script src="scripts.js"></script>
+
     <script>
-      function scrollToSection(sectionId) {
-        const section = document.getElementById(sectionId);
-        section.scrollIntoView({ behavior: "smooth" });
+      function scrollToSection(id) {
+        document.getElementById(id).scrollIntoView({ behavior: "smooth" });
       }
 
-      function handleSearch(event) {
-        event.preventDefault();
-        const location = document.getElementById("locationInput").value;
-        // Perform search functionality here
-        console.log("Searching for:", location);
+      async function handleSearch() {
+        const location = document.getElementById("locationInput").value.trim();
+        const resultsDiv = document.getElementById("results");
+        resultsDiv.innerHTML = "<p class='no-results'>Searching...</p>";
+
+        if (!location) {
+          resultsDiv.innerHTML = "<p class='no-results'>Type or select a locality to search.</p>";
+          return;
+        }
+
+        try {
+          const res = await fetch(`/search?location=${encodeURIComponent(location)}`);
+          const data = await res.json();
+
+          if (!data.length) {
+            resultsDiv.innerHTML = "<p class='no-results'>No PGs found for that locality yet.</p>";
+            return;
+          }
+
+          resultsDiv.innerHTML = data.map(pg => `
+            <div class="pg-card" onclick="window.location.href='pg-detail.html?id=${pg.id}'" style="cursor:pointer">
+              <img src="${pg.imgurl}" alt="${pg.name || pg.location} PG" />
+              <div class="info">
+                <h3>${pg.name || pg.location}</h3>
+                <p>${pg.location} · ₹${pg.rent} / month</p>
+              </div>
+            </div>
+          `).join("");
+        } catch (err) {
+          resultsDiv.innerHTML = "<p class='no-results'>Something went wrong. Is the server running?</p>";
+          console.error(err);
+        }
       }
+
+      // Allow pressing Enter in the text box to search
+      document.getElementById("locationInput").addEventListener("keydown", (e) => {
+        if (e.key === "Enter") handleSearch();
+      });
     </script>
   </body>
 </html>
