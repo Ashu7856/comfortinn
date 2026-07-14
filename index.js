@@ -82,6 +82,7 @@ const pgAccommodations = [
   {
     id: 1,
     name: "Sai Comforts PG",
+    type: "Boys",
     location: "Basavangudi",
     rent: 10000,
     imgurl:
@@ -90,12 +91,13 @@ const pgAccommodations = [
     amenities: ["Wifi", "Food (Veg)", "Laundry", "24/7 Water", "Power Backup"],
     reviews: [
       { user: "Ramesh K.", rating: 4, comment: "Good food and clean rooms, wifi is fast." },
-      { user: "Priya S.", rating: 5, comment: "Very close to college, warden is helpful." },
+      { user: "Suresh N.", rating: 5, comment: "Very close to college, warden is helpful." },
     ],
   },
   {
     id: 2,
     name: "Green Nest PG",
+    type: "Girls",
     location: "Jayanagar",
     rent: 12000,
     imgurl:
@@ -103,13 +105,14 @@ const pgAccommodations = [
     description: "Spacious rooms with attached bathrooms, close to Jayanagar 4th block market.",
     amenities: ["Wifi", "Food (Veg + Non-Veg)", "AC Rooms", "Housekeeping", "CCTV"],
     reviews: [
-      { user: "Anil M.", rating: 4, comment: "AC rooms are great value, food could be better." },
+      { user: "Sanjana M.", rating: 4, comment: "AC rooms are great value, food could be better." },
       { user: "Divya R.", rating: 4, comment: "Safe area, good for working women." },
     ],
   },
   {
     id: 3,
     name: "Sunshine Residency",
+    type: "Boys",
     location: "Banashankari",
     rent: 9000,
     imgurl:
@@ -117,12 +120,13 @@ const pgAccommodations = [
     description: "Budget-friendly PG with basic amenities, good for students.",
     amenities: ["Wifi", "Food (Veg)", "Laundry", "Power Backup"],
     reviews: [
-      { user: "Kiran T.", rating: 3, comment: "Decent for the price, food is average." },
+      { user: "Kiran Kumar T.", rating: 3, comment: "Decent for the price, food is average." },
     ],
   },
   {
     id: 4,
     name: "Shraddha Homes",
+    type: "Girls",
     location: "Basavangudi",
     rent: 11000,
     imgurl:
@@ -131,12 +135,13 @@ const pgAccommodations = [
     amenities: ["Wifi", "Food (Veg)", "Laundry", "24/7 Water", "Study Table"],
     reviews: [
       { user: "Sneha P.", rating: 5, comment: "Feels like home, aunty's food is amazing." },
-      { user: "Vikram J.", rating: 4, comment: "Good study environment, quiet at night." },
+      { user: "Varsha J.", rating: 4, comment: "Good study environment, quiet at night." },
     ],
   },
   {
     id: 5,
     name: "Lakshmi Nivas PG",
+    type: "Co-ed",
     location: "Banashankari",
     rent: 11000,
     imgurl:
@@ -145,11 +150,13 @@ const pgAccommodations = [
     amenities: ["Wifi", "Food (Veg + Non-Veg)", "AC Rooms", "Gym Access", "CCTV"],
     reviews: [
       { user: "Rahul D.", rating: 4, comment: "Gym access is a nice bonus, rooms are clean." },
+      { user: "Aishwarya K.", rating: 4, comment: "Comfortable stay, felt safe as a co-ed PG." },
     ],
   },
   {
     id: 6,
     name: "Kripal Homes PG",
+    type: "Boys",
     location: "Jayanagar",
     rent: 11000,
     imgurl:
@@ -157,12 +164,13 @@ const pgAccommodations = [
     description: "Centrally located PG with easy access to public transport.",
     amenities: ["Wifi", "Food (Veg)", "Laundry", "Power Backup", "CCTV"],
     reviews: [
-      { user: "Meera N.", rating: 4, comment: "Great location, easy to commute anywhere." },
+      { user: "Manoj N.", rating: 4, comment: "Great location, easy to commute anywhere." },
     ],
   },
   {
     id: 7,
     name: "Comfort Stay PG",
+    type: "Co-ed",
     location: "Basavangudi",
     rent: 11000,
     imgurl:
@@ -171,11 +179,13 @@ const pgAccommodations = [
     amenities: ["Wifi", "Food (Veg)", "24/7 Water", "Power Backup", "Study Table"],
     reviews: [
       { user: "Arjun S.", rating: 4, comment: "Solid choice, wifi never goes down." },
+      { user: "Ritika M.", rating: 4, comment: "Nice mixed PG, common areas are well kept." },
     ],
   },
   {
     id: 8,
     name: "Palm Grove PG",
+    type: "Girls",
     location: "JP Nagar",
     rent: 12500,
     imgurl:
@@ -184,12 +194,13 @@ const pgAccommodations = [
     amenities: ["Wifi", "Food (Veg + Non-Veg)", "AC Rooms", "Gym Access", "Housekeeping", "CCTV"],
     reviews: [
       { user: "Nisha K.", rating: 5, comment: "Best PG I've stayed in, worth every rupee." },
-      { user: "Sandeep R.", rating: 4, comment: "Metro connectivity is a huge plus." },
+      { user: "Sandhya R.", rating: 4, comment: "Metro connectivity is a huge plus." },
     ],
   },
   {
     id: 9,
     name: "Urban Nest PG",
+    type: "Boys",
     location: "JP Nagar",
     rent: 10500,
     imgurl:
@@ -197,12 +208,13 @@ const pgAccommodations = [
     description: "Cozy PG for working professionals, walking distance to bus stop.",
     amenities: ["Wifi", "Food (Veg)", "Laundry", "24/7 Water"],
     reviews: [
-      { user: "Pooja V.", rating: 4, comment: "Good for working professionals, peaceful." },
+      { user: "Prashant V.", rating: 4, comment: "Good for working professionals, peaceful." },
     ],
   },
   {
     id: 10,
     name: "Tech Park Residency",
+    type: "Co-ed",
     location: "Koramangala",
     rent: 14000,
     imgurl:
@@ -217,6 +229,7 @@ const pgAccommodations = [
   {
     id: 11,
     name: "Blossom PG",
+    type: "Girls",
     location: "Koramangala",
     rent: 13000,
     imgurl:
@@ -224,7 +237,7 @@ const pgAccommodations = [
     description: "Trendy PG in the heart of Koramangala, close to cafes and startups.",
     amenities: ["Wifi", "Food (Veg)", "AC Rooms", "Laundry", "CCTV"],
     reviews: [
-      { user: "Rohit A.", rating: 4, comment: "Great vibe, close to everything in Koramangala." },
+      { user: "Rohini A.", rating: 4, comment: "Great vibe, close to everything in Koramangala." },
     ],
   },
 ];
@@ -233,11 +246,19 @@ const pgAccommodations = [
 const bookings = [];
 
 app.get("/search", (req, res) => {
-  const location = req.query.location;
-  // Simulated backend logic to filter results
-  const filteredResults = pgAccommodations.filter((accommodation) =>
+  const location = req.query.location || "";
+  const type = req.query.type || "";
+
+  let filteredResults = pgAccommodations.filter((accommodation) =>
     accommodation.location.toLowerCase().includes(location.toLowerCase()),
   );
+
+  if (type) {
+    filteredResults = filteredResults.filter(
+      (accommodation) => accommodation.type === type,
+    );
+  }
+
   res.json(filteredResults);
 });
 
