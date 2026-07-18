@@ -221,8 +221,14 @@
         <div class="navbar-right">
           <button onclick="scrollToSection('about')">About</button>
           <button onclick="scrollToSection('contact')">Contact Us</button>
-          <button class="filled" onclick="window.location.href='signup.html'">Signup</button>
-          <button class="filled" onclick="window.location.href='login.html'">Login</button>
+          <span id="authButtons">
+            <button class="filled" onclick="window.location.href='signup.html'">Signup</button>
+            <button class="filled" onclick="window.location.href='login.html'">Login</button>
+          </span>
+          <span id="userGreeting" style="display:none; color:white; align-items:center; gap:12px;">
+            <span id="userGreetingText" style="font-weight:600;"></span>
+            <button class="filled" onclick="logoutUser()">Logout</button>
+          </span>
         </div>
       </nav>
     </header>
@@ -326,6 +332,27 @@
       function scrollToSection(id) {
         document.getElementById(id).scrollIntoView({ behavior: "smooth" });
       }
+
+      function checkLoggedInUser() {
+        const raw = localStorage.getItem("comfortinn_user");
+        if (!raw) return;
+        try {
+          const user = JSON.parse(raw);
+          document.getElementById("authButtons").style.display = "none";
+          const greeting = document.getElementById("userGreeting");
+          greeting.style.display = "inline-flex";
+          document.getElementById("userGreetingText").textContent = `Welcome, ${user.name || user.username}`;
+        } catch (e) {
+          console.error("Could not read saved user", e);
+        }
+      }
+
+      function logoutUser() {
+        localStorage.removeItem("comfortinn_user");
+        window.location.reload();
+      }
+
+      checkLoggedInUser();
 
       async function handleSearch() {
         const location = document.getElementById("locationInput").value.trim();

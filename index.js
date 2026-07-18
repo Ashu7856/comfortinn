@@ -34,12 +34,64 @@ mongoose.connect(process.env.MONGODB_URI).catch((err) => {
 const User = mongoose.model("User", {
   username: String,
   password: String,
+  name: String,
+  email: String,
+  googleId: String,
+  authProvider: { type: String, default: "local" },
+});
+
+// Google Sign-In setup
+const { OAuth2Client } = require("google-auth-library");
+const googleClient = new OAuth2Client(process.env.GOOGLE_CLIENT_ID);
+
+app.post("/auth/google", async (req, res) => {
+  try {
+    const { credential } = req.body;
+    if (!credential) {
+      return res.status(400).send("Missing Google credential");
+    }
+    if (!process.env.GOOGLE_CLIENT_ID) {
+      return res.status(500).send("Google sign-in is not configured on the server");
+    }
+
+    const ticket = await googleClient.verifyIdToken({
+      idToken: credential,
+      audience: process.env.GOOGLE_CLIENT_ID,
+    });
+    const payload = ticket.getPayload();
+    const { sub: googleId, email, name } = payload;
+
+    let user = await User.findOne({ googleId });
+    if (!user) {
+      // If someone already signed up with this email locally, link the account
+      user = await User.findOne({ email });
+      if (user) {
+        user.googleId = googleId;
+        user.authProvider = "google";
+        await user.save();
+      } else {
+        user = new User({
+          username: email,
+          name,
+          email,
+          googleId,
+          authProvider: "google",
+        });
+        await user.save();
+      }
+    }
+
+    res.status(200).json({ message: "Google sign-in successful", name: user.name, email: user.email });
+  } catch (err) {
+    console.error("Google auth error:", err.message);
+    res.status(401).send("Google sign-in failed");
+  }
 });
 
 // Signup Route post req
 app.post("/signup", async (req, res) => {
   try {
-    const { username, password } = req.body;
+    const { username, password, name, email } = req.body;
     if (!username || !password) {
       return res.status(400).send("Username and password are required");
     }
@@ -47,7 +99,7 @@ app.post("/signup", async (req, res) => {
     if (existingUser) {
       return res.status(400).send("Username already exists");
     }
-    const newUser = new User({ username, password });
+    const newUser = new User({ username, password, name, email });
     await newUser.save();
     res.status(201).send("User signed up successfully!");
   } catch (err) {
